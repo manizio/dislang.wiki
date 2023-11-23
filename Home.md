@@ -3,9 +3,9 @@ Introduction
 
 Linguagem destinada ao desenvolvimento de aplicações distribuídas e seguras, com possibilidade de expressão clara e sucinta dos seguintes conceitos:
 
-  o Gerenciamento de Memória
-  o Programação Distribuída
-  o PF, IPFW, NFTables (syntax)
+  + Gerenciamento de Memória
+  + Programação Distribuída
+  + PF, IPFW, NFTables (syntax)
 
 Típos primitivos
 ----------------
