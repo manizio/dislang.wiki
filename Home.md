@@ -25,10 +25,33 @@ Exemplo
 ```
 load db
 
-section c(80)
-c.encrypt(db.rfc1851)
+section c(127.0.0.1, 80)
+c.encrypt(db.rfc1851, db.key.shared)
 c.protocol(db.rfc2616)
-c.start()
+
+data d("/home/user/file.tar.gz")
+c.provide(d)
+
+behaviour prompt:
+    command cmd, args <- receive()
+    if cmd = 'get':
+        for f in args:
+            d <- data(f)
+            c.output(d)
+
+c.provide(prompt)
+```
+
+```
+load db
+
+section c()
+c.encrypt(db.rfc1851, db.key.shared)
+c.protocol(db.rfc2616)
+d = c.consume(127.0.0.1, 80)
+
+cmd <- 'get /home/user/file.tar.gz /home/user/hide.tar.gz'
+c.consume(127.0.0.1, 80, cmd)
 ```
 
 
